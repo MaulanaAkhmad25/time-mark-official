@@ -14,7 +14,7 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login />} index />
           <Route element={<BaseLayout />}>
             <Route path="/products" element={<Product />} />
             <Route path="/add-product" element={<AddProduct />} />
