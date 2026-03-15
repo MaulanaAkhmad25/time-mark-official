@@ -2,7 +2,7 @@ import "./App.css";
 import Login from "./pages/Login";
 import Product from "./pages/Products";
 import AddProduct from "./pages/AddProduct";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import EditProduct from "./pages/EditProduct";
 import BaseLayout from "./pages/BaseLayout";
 import UploadImage from "./pages/UploadImage";
@@ -14,7 +14,15 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<Login />} index />
+          <Route
+            path="/"
+            element={
+              localStorage.access_token
+                ? <Navigate to="/products" />
+                : <Navigate to="/login" />
+            }
+          />
+          <Route path="/login" element={<Login />} />
           <Route element={<BaseLayout />}>
             <Route path="/products" element={<Product />} />
             <Route path="/add-product" element={<AddProduct />} />
